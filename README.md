@@ -1,4 +1,4 @@
-# notebook_helpers
+# FullCalendar
 
 <img src="art/Logotype_primary.png" width="70%" height="70%"/>
 
