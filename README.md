@@ -1,8 +1,8 @@
-# BigImageViewer
+# catarinka
 
 <img src="art/Logotype_primary.png" width="70%" height="70%"/>
 
-[![Download](https://api.bintray.com/packages/piasy/maven/BigImageViewer/images/download.svg)](https://bintray.com/piasy/maven/BigImageViewer/_latestVersion)
+[![Download](https://api.bintray.com/packages/piasy/maven/catarinka/images/download.svg)](https://bintray.com/piasy/maven/catarinka/_latestVersion)
 
 Big image viewer supporting pan and zoom, with very little memory usage and full
 featured image loading choices. Powered by [Subsampling Scale Image
@@ -34,22 +34,22 @@ allprojects {
     }
 }
 
-implementation 'com.github.piasy.BigImageViewer:BigImageViewer:1.7.1'
+implementation 'com.github.piasy.catarinka:catarinka:1.7.1'
 
 // load with fresco
-implementation 'com.github.piasy.BigImageViewer:FrescoImageLoader:1.7.1'
+implementation 'com.github.piasy.catarinka:FrescoImageLoader:1.7.1'
 
 // load with glide
-implementation 'com.github.piasy.BigImageViewer:GlideImageLoader:1.7.1'
+implementation 'com.github.piasy.catarinka:GlideImageLoader:1.7.1'
 
 // progress pie indicator
-implementation 'com.github.piasy.BigImageViewer:ProgressPieIndicator:1.7.1'
+implementation 'com.github.piasy.catarinka:ProgressPieIndicator:1.7.1'
 
 // support thumbnail, gif and webp with Fresco
-implementation 'com.github.piasy.BigImageViewer:FrescoImageViewFactory:1.7.1'
+implementation 'com.github.piasy.catarinka:FrescoImageViewFactory:1.7.1'
 
 // support thumbnail and gif with Glide
-implementation 'com.github.piasy.BigImageViewer:GlideImageViewFactory:1.7.1'
+implementation 'com.github.piasy.catarinka:GlideImageViewFactory:1.7.1'
 ```
 
 ### Initialize
@@ -57,17 +57,17 @@ implementation 'com.github.piasy.BigImageViewer:GlideImageViewFactory:1.7.1'
 ``` java
 // MUST use app context to avoid memory leak!
 // load with fresco
-BigImageViewer.initialize(FrescoImageLoader.with(appContext));
+catarinka.initialize(FrescoImageLoader.with(appContext));
 
 // or load with glide
-BigImageViewer.initialize(GlideImageLoader.with(appContext));
+catarinka.initialize(GlideImageLoader.with(appContext));
 
 // or load with glide custom component
-BigImageViewer.initialize(GlideCustomImageLoader.with(appContext, CustomComponentModel.class));
+catarinka.initialize(GlideCustomImageLoader.with(appContext, CustomComponentModel.class));
 ```
 
 **Note that** if you've already used Fresco in your project, please change
-`Fresco.initialize` into `BigImageViewer.initialize`.
+`Fresco.initialize` into `catarinka.initialize`.
 
 ### Add the BigImageView to your layout
 
@@ -150,7 +150,7 @@ You can prefetch images in advance, so it could be shown immediately when user
 want to see it.
 
 ``` java
-BigImageViewer.prefetch(uris);
+catarinka.prefetch(uris);
 ```
 
 ### Save image into gallery
@@ -288,7 +288,7 @@ For an example, see ImageLoaderCallbackActivity.java
 BIV will cancel image loading automatically when detach from window, you can also call `cancel`
 to cancel it manually.
 
-You can also call `BigImageViewer.imageLoader().cancelAll();` in an appropriate time,
+You can also call `catarinka.imageLoader().cancelAll();` in an appropriate time,
 e.g. Activity/Fragment's `onDestroy` callback, to cancel all flying requests, avoiding memory leak.
 
 ### Full customization
@@ -317,12 +317,12 @@ You can use your custom Glide's [components](https://bumptech.github.io/glide/do
 If you have customized your Glide's configuration, you are able to apply that configuration to BIV too, to do that you only have to initialize BIV in this way:
 
 ```java
-BigImageViewer.initialize(GlideCustomImageLoader.with(appContext, CustomComponentModel.class));
+catarinka.initialize(GlideCustomImageLoader.with(appContext, CustomComponentModel.class));
 ```
 
 Where `CustomComponentModel.class` is the Glide's model component. That's it!
 
-For more detailed example, please refer to [the example project](https://github.com/Piasy/BigImageViewer/tree/master/app/src/main/java/com/github/piasy/biv/example/glide).
+For more detailed example, please refer to [the example project](https://github.com/Piasy/catarinka/tree/master/app/src/main/java/com/github/piasy/biv/example/glide).
 
 ## Caveats
 
@@ -333,8 +333,8 @@ fail to load it, consider using `Uri.parse("file://" + file.getAbsolutePath())`.
 + When using with RecyclerView or ViewPager, the recycled BIV doesn't know
 it should clear the loaded image or reload the image,
 so you need manually notify it in some way,
-see [issue 107](https://github.com/Piasy/BigImageViewer/issues/107),
-and [issue 177](https://github.com/Piasy/BigImageViewer/issues/177).
+see [issue 107](https://github.com/Piasy/catarinka/issues/107),
+and [issue 177](https://github.com/Piasy/catarinka/issues/177).
 + Crash on Android 4.x device? You could force gradle to use a specific version of OkHttp (some version earlier than 3.13.0), by adding this block to your module's build.gradle, please note that it should be added at the top level, not inside any other block:
 
     ```gradle
@@ -373,14 +373,14 @@ very little memory. And this library support using different image load
 libraries, so it's full featured!
 
 If you are interested in how does this library work, you can refer to [this
-issue](https://github.com/Piasy/BigImageViewer/issues/8), and [Subsampling Scale
+issue](https://github.com/Piasy/catarinka/issues/8), and [Subsampling Scale
 Image View](https://github.com/davemorrissey/subsampling-scale-image-view).
 
 ## Performance
 
 Memory usage of different libraries:
 
-| \- | PhotoDraweeView | FrescoImageViewer | BigImageViewer |
+| \- | PhotoDraweeView | FrescoImageViewer | catarinka |
 | ------| ------ | ------ | ------ |
 | 4135\*5134 | 80MB | 80MB | 2~20 MB |
 
