@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.github.piasy.fresco.bigimageviewer;
+package com.github.piasy.biv.loader.fresco;
 
 import android.content.Context;
 import android.support.annotation.WorkerThread;
