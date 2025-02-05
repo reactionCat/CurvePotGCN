@@ -15,7 +15,7 @@ public class FrescoLoaderActivity extends AppCompatActivity {
         BigImageViewer.initialize(FrescoImageLoader.with(getApplicationContext()));
 
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_fresco_loader);
+        setContentView(R.layout.activity_big_image);
 
         findViewById(R.id.mBtnLoad).setOnClickListener(new View.OnClickListener() {
             @Override
