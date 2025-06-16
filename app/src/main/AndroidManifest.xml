@@ -21,8 +21,7 @@
   ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   ~ SOFTWARE.
-  -->
-
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
         package="com.github.piasy.biv.example">
 
@@ -44,6 +43,8 @@
         <activity android:name=".GlideLoaderActivity">
         </activity>
         <activity android:name=".LongImageActivity">
+        </activity>
+        <activity android:name=".ScaleTypeActivity">
         </activity>
     </application>
 
